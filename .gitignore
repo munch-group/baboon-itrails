@@ -1,0 +1,26 @@
+# Workflow outputs and gwf state (the provenance records in steps/ must stay
+# ignored, or every definition of the workflow would make the tree dirty)
+steps/
+.gwf/
+*.out
+
+# Data too large for git
+data/*.fa
+data/*.fa.fai
+data/*.maf
+
+# Pixi environments (pixi.lock is committed)
+.pixi/
+
+# Python and notebooks
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+**/*.quarto_ipynb
+
+# Editors and walls
+.vscode/
+.DS_Store
+._*
+walls-fetch.bundle

@@ -1,0 +1,3 @@
+[submodule "modules/itrails"]
+	path = modules/itrails
+	url = https://github.com/munch-group/itrails.git

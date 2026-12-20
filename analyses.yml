@@ -1,0 +1,30 @@
+# The baboon iTRAILS analysis: the itrails module (modules/itrails, a git
+# submodule) run on phased baboon genomes. Paths are relative to this folder.
+# The module's keys are described in modules/itrails/docs/configuration.qmd
+# and in SCHEMA in modules/itrails/itrails_workflow.py.
+
+# Slurm account for every target (leave empty to run locally)
+account:
+
+modules:
+  itrails:
+    path: modules/itrails
+    # each analysis writes to steps/itrails/{name}/, one subfolder per step
+    # (alignment/, split/, optimize/, viterbi/, posterior/, concat/), where
+    # notebooks/notebook.ipynb looks for them
+    output_dir: steps/itrails
+
+    analyses:
+      # Phased baboon genomes (PGDP panu3 chromosome 20, females), called
+      # against Panu 3.0: vcf2maf writes the MAF from the first haplotype of
+      # each sample. See README.md ("Open issues") before running.
+      - name: baboons
+        vcf: [/faststorage/project/baboondiversity/data/PG_panu3_phased_chromosomes_4_7_2021/chr20/chr20.phased.females.vcf.gz]
+        fasta: data/papio_anubis_ancestor_20.fa   # with its .fai (samtools faidx); not in git
+        samples: [PD_0704, PD_0397, PD_0727, PD_0229]  # A, B, C, outgroup: hamadryas, papio, olive, cynocephalus
+        config: config/baboons.yaml   # its species_list must be the samples
+        window_size: 2000000
+        # block_size: 1000000         # MAF block length in reference bases
+        # regions: [chr20]            # default: all contigs of the fasta
+        # haplotype: 1                # 1-based haplotype to extract
+        # mask_uncovered: true        # false for plain (non-g)VCFs

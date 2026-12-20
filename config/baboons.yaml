@@ -1,0 +1,31 @@
+# iTRAILS optimization config for the baboon analysis (analyses.yml).
+# Copied from the itrails example config in September 2026; the parameter
+# ranges are still the great-ape example's and may need adjusting.
+#
+# species_list must be the analysis' samples, in the same order (A, B, C,
+# outgroup): vcf2maf names each sequence of the MAF after its sample.
+# Times in generations, rates per site per generation.
+# See modules/itrails/claude-itrails-ref.md for parameter meanings.
+
+fixed_parameters:
+  mu: 1.2e-8              # mutation rate; must always be fixed
+
+optimized_parameters:   # each entry: [starting, min, max]
+  N_AB:    [50000, 5000, 500000]
+  N_ABC:   [50000, 5000, 500000]
+  t_1:     [50000, 5000, 500000]
+  t_2:     [50000, 5000, 500000]
+  t_upper: [100000, 10000, 1000000]  
+  r:       [1e-9, 0.5e-9, 2e-9]
+
+settings:
+  # input/output are supplied on the command line by the workflow;
+  # the keys must be present but may be left empty
+  input_maf:
+  output_prefix:
+  n_cpu: 10             # capped at the Slurm allocation by itrails itself
+  method: "Nelder-Mead" # or "L-BFGS-B"
+  species_list: ["PD_0704", "PD_0397", "PD_0727", "PD_0229"]  # hamadryas, papio, olive, cynocephalus
+  n_int_AB: 3
+  n_int_ABC: 3
+  n_iter: 100           # optimizer iterations, kept low for now; the paper-grade default is 10000
