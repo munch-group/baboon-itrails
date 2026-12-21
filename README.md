@@ -16,11 +16,14 @@ A gwf parent project: the analysis is the
 | `analyses.yml` | the analysis: VCF, reference, samples, iTRAILS config, window size |
 | `config/baboons.yaml` | the iTRAILS optimization config (parameter ranges, species) |
 | `modules/itrails/` | the itrails module, a git submodule |
-| `workflow.py`, `_gwfmodule.py`, `.gwfconf.json` | the workflow's entry point and helpers, the itrails module's copies (from the munch-group-tool template) |
+| `workflow.py`, `_gwfmodule.py`, `.gwfconf.json` | the workflow's entry point and helpers (from the template; do not edit) |
 | `data/` | `papio_anubis_ancestor_20.fa` and its `.fai`: the reference (not in git) |
 | `notebooks/` | `notebook.ipynb` (results: parameters, species tree, demography), `utils.py`, `trio_tree.py` |
-| `test/test_project.py` | checks of the workflow definition (`pixi run test`) |
+| `test/` | checks of the workflow definition (`pixi run test`) |
 | `steps/` | workflow output (not in git) |
+| `_quarto.yml`, `index.qmd`, `references.*`, `custom.scss` | the project's site: a Quarto book of the notebooks (`pixi run docs`, into `_book/`) |
+| `pixi.toml`, `pixi.lock` | the environment (committed: it makes the project reproducible) |
+| `tools/`, `.github/workflows/`, `ruff.toml` | scripts behind the pixi tasks, CI and lint settings (from the template) |
 
 ## Setting up
 
@@ -92,8 +95,43 @@ in the itrails repository; copies of those files are in
   from the local itrails checkout instead, with the command `pixi run
   release` printed there:
   `cd modules/itrails && git fetch ../../../itrails main && git checkout <commit> && cd ../..`
-- `workflow.py`, `_gwfmodule.py` and `.gwfconf.json` belong to the template:
-  after an itrails update, replace them with the copies in `modules/itrails`
-  rather than editing them.
+- `workflow.py`, `_gwfmodule.py`, `.gwfconf.json`, `tools/` and
+  `.github/workflows/` belong to the template: they change only with a
+  template update, never by hand.
 
-Check after changes: `pixi run test`.
+Check after changes: `pixi run lint` and `pixi run test`.
+
+## Daily routines
+
+| Task | Command |
+|:---|:---|
+| See what the workflow would do, and its state | `pixi run gwf status` |
+| Add a package to the environment | `pixi add NAME` |
+| Rerun the notebooks | `pixi run notebooks` |
+| Render the site | `pixi run docs` (see `_book/index.html`) |
+| Check code | `pixi run lint` (and `pixi run format`), `pixi run test` |
+| Commit | `git add ...` then `pixi run commit` (a message written by Claude) or `git commit` |
+| Push | `git push` (in a walls box: `walls push main`) |
+| Mark a version (say, the one a paper used) | `pixi run release minor`, then push `main` |
+
+## Releases
+
+`pixi run release <major|minor|patch>` checks that `main` is clean, runs
+lint and tests in a fresh clone, and commits the new version in
+`pixi.toml`. Pushing `main` then makes CI tag it and create the GitHub
+release once the tests pass. A release records the exact commit of every
+module and the environment, so the results can be reproduced.
+
+## Site
+
+The repository is private, and its GitHub Pages site is off: a private
+repository's site would be public. `pixi run docs` renders it locally into
+`_book/`. The "Render and Publish" workflow cannot deploy until Pages is
+switched on (Settings → Pages → Source: "GitHub Actions"), which should
+wait until the results can be shown.
+
+## Template
+
+Made from the [munch-group project template](https://github.com/munch-group/munch-group-project)
+(version in `.copier-answers.yml`). A weekly workflow opens a pull request
+when the template has a new release.

@@ -1,0 +1,42 @@
+# The project's site: a Quarto book of the notebooks.
+# `pixi run docs` renders it into _book; on pushes to main the "Render and
+# Publish" workflow deploys it to GitHub Pages. Notebooks are not run when
+# the site is rendered: it shows their saved outputs (`pixi run notebooks`
+# reruns them).
+project:
+  type: book
+  render:
+    - index.qmd
+    - notebooks/*.ipynb
+    - references.qmd
+
+execute:
+  freeze: auto
+  echo: true
+
+format:
+  html:
+    theme:
+      - default
+      - custom.scss
+    toc-depth: 2
+    notebook-links: true
+    reference-location: margin
+
+lightbox: true
+
+book:
+  title: "baboon-itrails"
+  author: "Kasper Munch"
+  repo-url: "https://github.com/munch-group/baboon-itrails"
+  repo-actions: [edit, issue, source]
+  sidebar:
+    search: true
+  chapters:
+    - index.qmd
+    - part: "Notebooks"
+      chapters:
+        - notebooks/notebook.ipynb
+    - references.qmd
+
+bibliography: references.bib

@@ -1,26 +1,42 @@
-# Workflow outputs and gwf state (the provenance records in steps/ must stay
-# ignored, or every definition of the workflow would make the tree dirty)
+# Workflow outputs and gwf state. The provenance records written to
+# steps/<module>/ must stay ignored too, or every definition of the workflow
+# would make the repository dirty.
 steps/
 .gwf/
 *.out
 
-# Data too large for git
+# Pixi environments (pixi.lock is committed)
+.pixi/
+
+# Software archives some modules need but cannot download (see a module's
+# README); copied into release-check's clone.
+downloads/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Quarto
+.quarto/
+_book/
+_freeze/
+**/*.quarto_ipynb
+
+.ipynb_checkpoints
+.DS_Store
+._*
+.claude/settings.local.json
+
+# Commits brought in by `walls fetch` (see its --help)
+walls-fetch.bundle
+
+# Data too large for git (data/README.md)
 data/*.fa
 data/*.fa.fai
 data/*.maf
 
-# Pixi environments (pixi.lock is committed)
-.pixi/
-
-# Python and notebooks
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.ipynb_checkpoints/
-**/*.quarto_ipynb
-
-# Editors and walls
 .vscode/
-.DS_Store
-._*
-walls-fetch.bundle
+
+/.quarto/

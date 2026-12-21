@@ -1,0 +1,54 @@
+name: Render and Publish
+
+# Renders the project's site (_quarto.yml) and deploys it to GitHub Pages
+# as a workflow artifact: no gh-pages branch. Needs, once per repository,
+# Settings → Pages → Source: "GitHub Actions" (or:
+# gh api -X POST repos/OWNER/NAME/pages -f build_type=workflow).
+# A private repository's site is public unless the organization's plan
+# allows private Pages: leave Pages off until the results can be shown.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write     # to deploy to Pages
+  id-token: write  # to verify the deployment's origin
+
+# One deployment at a time; let a running one finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      # The locked pixi environment has quarto and Jupyter (for the Python
+      # cells of slides and pages; notebooks show their saved outputs).
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          locked: true
+          cache: true
+
+      - name: Render the site
+        run: pixi run docs
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _book
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

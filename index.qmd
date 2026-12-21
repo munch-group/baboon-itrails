@@ -1,0 +1,7 @@
+# baboon-itrails {.unnumbered}
+
+iTRAILS on phased baboon genomes: speciation times, ancestral population sizes and gene-tree states along chromosome 20 of four baboon species.
+
+The analyses are a [gwf](https://gwf.app) workflow made of analysis
+modules (`analyses.yml`, `modules/`), and the notebooks in this book turn
+their results into tables and figures.
