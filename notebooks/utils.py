@@ -4,12 +4,10 @@
 import math
 import re
 import sys
-import matplotlib
+
 import matplotlib.pyplot as plt
-from matplotlib.colors import ListedColormap
-from matplotlib.patches import Rectangle
 from matplotlib.lines import Line2D
-from matplotlib import gridspec
+
 
 def plot_tree(t, ax, leaf_colors=None, show_inner_nodes=False, fontsize=10, 
               text_offset=None, margins=(0.5, 1, 0.5, 1), align_labels=False): # top, right, bottom, left
@@ -227,7 +225,7 @@ def parse_newick(text):
 
 
 def _fmt(x):
-    s = "%.12g" % x
+    s = f"{x:.12g}"
     return s if s != "-0" else "0"
 
 
