@@ -356,7 +356,7 @@ if __name__ == '__main__':
     def insert_everywhere(leaf, t):
         yield (leaf, t)
         if type(t) is tuple:
-            yield from ((l, t[1]) for l in insert_everywhere(leaf, t[0]))
+            yield from ((sub, t[1]) for sub in insert_everywhere(leaf, t[0]))
             yield from ((t[0], r) for r in insert_everywhere(leaf, t[1]))
 
     candidates = list(rooted_binary_trees(['H', 'C', 'G', 'O', 'N', 'X']))

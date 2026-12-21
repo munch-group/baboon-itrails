@@ -1,0 +1,10 @@
+# Changes here will be overwritten by Copier; do not edit by hand.
+_commit: v1.0.0
+_src_path: gh:munch-group/munch-group-project
+author_email: kaspermunch@birc.au.dk
+author_name: Kasper Munch
+description: 'iTRAILS on phased baboon genomes: speciation times, ancestral population
+    sizes and gene-tree states along chromosome 20 of four baboon species.'
+project_name: baboon-itrails
+slides: false
+thesis: false
