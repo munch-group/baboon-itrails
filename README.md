@@ -70,22 +70,21 @@ in the itrails repository; copies of those files are in
 - **The config.** `config/baboons.yaml` keeps the great-ape example's
   parameter ranges and `n_iter: 100`; check them for baboons before a real
   run. Its `species_list` is the four samples (the test checks this).
-- **The itrails version.** The submodule is at the commit of the itrails
-  pull request that moves it onto the template (2db78b1). Once that is
-  merged and released, move it to the release (see below).
 
 ## Changing it
 
 - **Settings**: edit `analyses.yml` or `config/baboons.yaml`, commit, and
   run `pixi run gwf status` to see what reruns. The workflow refuses to run
   with uncommitted changes (`GWF_ALLOW_DIRTY=1` overrides, and is recorded).
-- **The itrails version**:
+- **The itrails version**: the submodule is at itrails v1.0.0. To move it
+  to a later release (in a walls box, fetch the tag from a local itrails
+  checkout, `git fetch ../../../itrails tag vX.Y.Z`, instead of from GitHub):
 
   ```bash
-  cd modules/itrails && git fetch --tags && git checkout v1.0.0 && cd ../..
+  cd modules/itrails && git fetch --tags && git checkout vX.Y.Z && cd ../..
   pixi run install-envs
   pixi run gwf status     # what the update makes rerun
-  git commit -am "Use itrails v1.0.0"
+  git commit -am "Use itrails vX.Y.Z"
   ```
 - `workflow.py`, `_gwfmodule.py` and `.gwfconf.json` belong to the template:
   after an itrails update, replace them with the copies in `modules/itrails`
