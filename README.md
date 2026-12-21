@@ -76,9 +76,10 @@ in the itrails repository; copies of those files are in
 - **Settings**: edit `analyses.yml` or `config/baboons.yaml`, commit, and
   run `pixi run gwf status` to see what reruns. The workflow refuses to run
   with uncommitted changes (`GWF_ALLOW_DIRTY=1` overrides, and is recorded).
-- **The itrails version**: the submodule is at itrails v1.0.0. To move it
-  to a later release (in a walls box, fetch the tag from a local itrails
-  checkout, `git fetch ../../../itrails tag vX.Y.Z`, instead of from GitHub):
+- **The itrails version**: the submodule is at itrails v1.0.0. A new
+  itrails release is made in the itrails repository (`pixi run release
+  minor`, then push `main`: its CI makes the release vX.Y.Z). To move the
+  submodule to it:
 
   ```bash
   cd modules/itrails && git fetch --tags && git checkout vX.Y.Z && cd ../..
@@ -86,6 +87,11 @@ in the itrails repository; copies of those files are in
   pixi run gwf status     # what the update makes rerun
   git commit -am "Use itrails vX.Y.Z"
   ```
+
+  In a walls box git cannot fetch from GitHub: fetch the release commit
+  from the local itrails checkout instead, with the command `pixi run
+  release` printed there:
+  `cd modules/itrails && git fetch ../../../itrails main && git checkout <commit> && cd ../..`
 - `workflow.py`, `_gwfmodule.py` and `.gwfconf.json` belong to the template:
   after an itrails update, replace them with the copies in `modules/itrails`
   rather than editing them.
