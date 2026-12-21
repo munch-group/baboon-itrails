@@ -124,11 +124,10 @@ module and the environment, so the results can be reproduced.
 
 ## Site
 
-The repository is private, and its GitHub Pages site is off: a private
-repository's site would be public. `pixi run docs` renders it locally into
-`_book/`. The "Render and Publish" workflow cannot deploy until Pages is
-switched on (Settings → Pages → Source: "GitHub Actions"), which should
-wait until the results can be shown.
+<https://munch-group.github.io/baboon-itrails/>: on every push to main the
+"Render and Publish" workflow renders the book and deploys it to GitHub
+Pages (source: "GitHub Actions"). `pixi run docs` renders it locally into
+`_book/`.
 
 ## Template
 

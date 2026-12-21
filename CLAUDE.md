@@ -65,9 +65,8 @@ that. Give the commands instead.
 Made on 2026-12-20 from Kasper's uncommitted baboon attempt in the itrails
 repository (copies in ../itrails-baboons-wip-2026-12-20/), when itrails moved
 onto the munch-group-tool template. Moved onto the munch-group-project
-template (v1.0.0) on 2026-12-21. The repository is private: its GitHub
-Pages site stays off (the "Render and Publish" workflow cannot deploy until
-it is switched on).
+template (v1.0.0) on 2026-12-21. The repository is public; its site is
+deployed to GitHub Pages from Actions on pushes to main.
 
 ## Checks
 
